@@ -167,11 +167,13 @@ The system implements multiple algorithms for robust predictions:
 
 ### Performance Metrics
 
-| Model               | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
-| :------------------ | :------- | :-------- | :----- | :------- | :------ |
-| Logistic Regression | 85.2%    | 84.7%     | 83.9%  | 84.3%    | 0.847   |
-| Random Forest       | 87.1%    | 86.3%     | 85.8%  | 86.0%    | 0.869   |
-| XGBoost             | 89.3%    | 88.1%     | 87.6%  | 87.8%    | 0.891   |
+| Model               | Accuracy | Precision | Recall | F1-Score | ROC-AUC   |
+| :------------------ | :------- | :-------- | :----- | :------- | :-------- |
+| Logistic Regression | 0.806    | 0.667     | 0.535  | 0.593    | 0.846     |
+| Random Forest       | 0.783    | 0.617     | 0.479  | 0.539    | 0.823     |
+| **XGBoost**         | 0.805    | **0.674** | 0.513  | 0.583    | **0.848** |
+
+**Best model:** XGBoost, chosen by ROC-AUC (0.848). Logistic Regression is close behind (0.846) and slightly ahead on accuracy, recall and F1, so the three models are within a few points of each other. Recall is around 0.5 for all of them, meaning about half of churning customers are caught, so ROC-AUC is used for model selection rather than accuracy alone.
 
 ## 📈 Key Features Deep Dive
 
