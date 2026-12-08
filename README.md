@@ -18,16 +18,16 @@ This enterprise-grade Customer Churn Prediction System leverages advanced machin
 
 - **Python** - Core programming language and data processing
 - **Streamlit** - Professional web application framework
-- **Pandas \& NumPy** - Data manipulation and analysis
+- **Pandas & NumPy** - Data manipulation and analysis
 - **Scikit-learn** - Machine learning algorithms and evaluation
-- **XGBoost** - Advanced gradient boosting for optimal performance
-- **Matplotlib \& Seaborn** - Professional data visualization
+- **XGBoost** - Gradient boosting, the best-scoring model by ROC-AUC
+- **Matplotlib & Seaborn** - Professional data visualization
 - **Joblib** - Model serialization and persistence
 
 ## 📁 Project Structure
 
 ```
-churn_prediction_system/
+customer_churn_prediction/
 ├── data/
 │   ├── raw/
 │   │   └── telco_dataset.csv              # Original customer dataset
@@ -37,30 +37,27 @@ churn_prediction_system/
 │       └── test_data.csv                  # Test dataset for evaluation
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb          # Exploratory data analysis
-│   ├── 02_model_training.ipynb            # Basic model training
-│   └── 03_xgboost_training.ipynb          # Advanced XGBoost optimization
+│   ├── 02_model_training.ipynb            # Logistic Regression and Random Forest training
+│   └── 03_xgboost_training.ipynb          # XGBoost training and final model comparison
 ├── src/
-│   ├── data_processor.py                  # Complete ETL pipeline
-│   └── __init__.py
+│   └── data_processor.py                  # Complete ETL pipeline
 ├── models/
 │   ├── logistic_regression.pkl            # Trained Logistic Regression model
 │   ├── random_forest.pkl                  # Trained Random Forest model
-│   ├── xgboost.pkl                        # Optimized XGBoost model
+│   ├── xgboost.pkl                        # Trained XGBoost model
 │   ├── encoders.pkl                       # Categorical variable encoders
 │   ├── scaler.pkl                         # Feature scaling transformations
 │   ├── feature_names.pkl                  # Model feature specifications
 │   ├── data_summary.pkl                   # Dataset statistics for dashboard
-│   └── model_summary.pkl                  # Performance metrics and comparisons
+│   ├── model_summary.pkl                  # Best model, key metrics and feature importance
+│   └── model_comparison_results.pkl       # Full evaluation results for all three models
 ├── streamlit_app/
-│   └── app.py                             # Professional web application
-├── reports/
-│   └── figures/
-│       └── model_comparison.png           # Performance visualization
+│   └── app.py                             # Streamlit web application (5 pages)
 ├── config/
-│   └── config.py                          # System configuration
+│   └── config.py                          # Paths, random seed and model settings
 ├── requirements.txt                       # Python dependencies
-├── .gitignore                            # Git ignore rules
-└── README.md                             # This documentation
+├── .gitignore                             # Git ignore rules
+└── README.md                              # This documentation
 ```
 
 ## 🚀 Quick Start
@@ -76,8 +73,8 @@ churn_prediction_system/
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/uctheinevitable/FUTURE_ML_02.git
-cd UTURE_ML_02
+git clone https://github.com/uctheinevitable/customer_churn_prediction.git
+cd customer_churn_prediction
 ```
 
 2. **Install dependencies**
@@ -108,6 +105,7 @@ streamlit run streamlit_app/app.py
 6. **Access the dashboard**
    - Open your browser to `http://localhost:8501`
    - Explore the professional business intelligence interface
+   - The sidebar has five pages: Executive Dashboard, Churn Prediction, Analytics, Model Comparison and About.
 
 ## 📊 Dashboard Screenshots
 
@@ -163,9 +161,11 @@ The system implements multiple algorithms for robust predictions:
 
 - **Logistic Regression**: Baseline interpretable model for understanding linear relationships
 - **Random Forest**: Ensemble method providing feature importance and handling non-linear patterns
-- **XGBoost**: Advanced gradient boosting with hyperparameter optimization for maximum accuracy
+- **XGBoost**: Gradient boosting with hyperparameter optimization; best ROC-AUC (0.848) and precision (0.674) of the three
 
 ### Performance Metrics
+
+Results from the app's Model Comparison page (7,043 customers).
 
 | Model               | Accuracy | Precision | Recall | F1-Score | ROC-AUC   |
 | :------------------ | :------- | :-------- | :----- | :------- | :-------- |
@@ -209,5 +209,5 @@ The system implements multiple algorithms for robust predictions:
 **Developed by:**
 
 - Ujjwal Chaurasia
-- [LinkedIn](www.linkedin.com/in/ujjwal-chaurasia)
+- [LinkedIn](https://www.linkedin.com/in/ujjwal-chaurasia)
 - [GitHub](https://github.com/uctheinevitable)
